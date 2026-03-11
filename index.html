@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WakeStop" />
+  <meta name="description" content="Proximity alarm — wake up before your stop." />
+  <title>WakeStop</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="ambient"></div>
+<div id="grid-bg"></div>
+<div id="pulse-overlay"></div>
+
+<div id="app">
+
+  <div id="header">
+    <div class="header-row">
+      <div>
+        <div class="header-tag">◈ Proximity Alert System</div>
+        <div class="header-title">WakeStop</div>
+      </div>
+      <div id="status-label" class="header-status">○ IDLE</div>
+    </div>
+  </div>
+
+  <div id="install-banner">
+    <div class="install-row">
+      <div class="install-text">
+        <div class="install-title">Install as App</div>
+        Works offline · home screen icon · no app store
+      </div>
+      <button id="install-btn">INSTALL</button>
+    </div>
+  </div>
+
+  <div id="ios-hint">
+    📲 <strong>Install on iPhone:</strong> Tap the Share icon in Safari
+    → <em>"Add to Home Screen"</em>
+  </div>
+
+  <div id="gps-badge">
+    <span class="dim">GPS  </span><span id="gps-coords">acquiring…</span>
+  </div>
+
+  <div id="alarm-banner">
+    <div class="alarm-tag">⚠ PROXIMITY ALERT</div>
+    <div class="alarm-name" id="alarm-name">—</div>
+    <div class="alarm-sub" id="alarm-sub">—</div>
+    <button id="dismiss-btn">DISMISS</button>
+  </div>
+
+  <button id="monitor-btn" class="idle">▶ START MONITORING</button>
+
+  <div class="section-label" id="dest-label">SAVED DESTINATIONS (0)</div>
+  <div id="dest-list"></div>
+  <div id="empty-state">No destinations yet.<br><span class="dim2">Add one below ↓</span></div>
+
+  <button id="add-btn">+ ADD DESTINATION</button>
+
+  <div id="add-form">
+    <div class="section-label" style="margin-bottom:14px">NEW DESTINATION</div>
+
+    <label class="form-label">SEARCH PLACE</label>
+    <input class="form-input" id="search-input" type="text"
+           placeholder="Type a place name…" autocomplete="off" />
+    <div id="search-results"></div>
+    <div id="selected-label"></div>
+
+    <label class="form-label">ALERT RADIUS</label>
+    <div class="slider-row">
+      <span class="form-hint">Distance before alarm fires</span>
+      <span class="slider-val" id="radius-val">5 km</span>
+    </div>
+    <input type="range" id="radius-slider" min="0.5" max="20" step="0.5" value="5" />
+    <div class="slider-marks">
+      <span>500m</span><span>5km</span><span>10km</span><span>20km</span>
+    </div>
+
+    <label class="form-label">ALERT SOUND</label>
+    <div id="sound-picker">
+      <button class="sound-btn active" data-sound="Chime">Chime</button>
+      <button class="sound-btn" data-sound="Bell">Bell</button>
+      <button class="sound-btn" data-sound="Buzz">Buzz</button>
+      <button class="sound-btn" data-sound="Alarm">Alarm</button>
+    </div>
+
+    <div class="form-actions">
+      <button id="save-btn" class="unready" disabled>SAVE DESTINATION</button>
+      <button id="cancel-btn">CANCEL</button>
+    </div>
+  </div>
+
+  <div id="demo-note">
+    ℹ️ <strong>How it works:</strong> WakeStop uses your device GPS to monitor
+    distance to saved destinations. When you enter the alert radius, your phone
+    sounds an alarm.<br><br>
+    🔋 <strong>Android:</strong> Keep the screen on for best background tracking.
+    Enable the Wake Lock option when prompted.<br>
+    🍎 <strong>iOS:</strong> Keep Safari open &amp; screen on while travelling.
+    Install to home screen for best results.
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
